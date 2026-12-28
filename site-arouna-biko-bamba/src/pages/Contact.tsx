@@ -20,7 +20,7 @@ export function FormulaireContact() {
     let dernier = 0;
     try { dernier = Number(localStorage.getItem(CLE)) || 0; } catch { /* stockage indisponible */ }
     if (Date.now() - dernier < 60_000) return setErreur('Un message vient d’être envoyé. Attendez une minute avant le suivant.');
-    if (location.protocol === 'file:') return setErreur('Ceci est un aperçu. Le formulaire fonctionnera une fois le site en ligne. Votre message n’a pas été envoyé.');
+    if (location.protocol === 'file:' || location.hostname.endsWith('.github.io')) return setErreur('Ceci est un aperçu du site : le message n’a pas été envoyé. Contactez-moi par WhatsApp ou par e-mail.');
     setEtat('envoi');
     try {
       await envoyerMessage({ nom: v('nom'), email: v('email'), organisation: v('organisation'), objet: v('objet'), message: v('message'), site_web: v('site_web') });
