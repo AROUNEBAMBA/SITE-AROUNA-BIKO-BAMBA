@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Administrateur : un document admins/{identifiant du compte}, créé à la main dans la console.
+    function estAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function texte(valeur, min, max) {
+      return valeur is string && valeur.size() >= min && valeur.size() <= max;
+    }
+
+    // Chacun peut seulement vérifier son propre accès. Personne ne peut s'ajouter depuis le site.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Contenus publics : lecture pour tous, écriture pour l'administrateur.
+    match /contenu/{langue} { allow read: if true; allow write: if estAdmin(); }
+    match /realisations/{id} { allow read: if true; allow write: if estAdmin(); }
+    match /medias/{id} {
+      allow get: if true;
+      allow list, write: if estAdmin();
+    }
+    match /fichiers/{id} {
+      allow get: if true;
+      allow list, write: if estAdmin();
+    }
+
+    // Messages : un visiteur peut en déposer un, jamais les lire.
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+            ['nom', 'email', 'organisation', 'objet', 'message', 'lu', 'recuLe'])
+        && texte(request.resource.data.nom, 2, 120)
+        && texte(request.resource.data.email, 5, 200)
+        && request.resource.data.email.matches('[^@ ]+@[^@ ]+[.][^@ ]+')
+        && texte(request.resource.data.organisation, 0, 160)
+        && texte(request.resource.data.objet, 2, 160)
+        && texte(request.resource.data.message, 10, 5000)
+        && request.resource.data.lu == false
+        && request.resource.data.recuLe == request.time;
+      allow read, delete: if estAdmin();
+      allow update: if estAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu']);
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# Copies de sauvegarde locales
+sauvegarde-*.zip
+site-arouna-biko-bamba.zip
+# Jamais en ligne
+node_modules
+.env
+messages-recus
+*.pem

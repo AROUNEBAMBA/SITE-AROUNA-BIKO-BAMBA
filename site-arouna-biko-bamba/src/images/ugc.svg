@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d0ec"/><stop offset="1" stop-color="#639cc5"/></linearGradient><clipPath id="c"><rect x="186" y="54" width="228" height="492" rx="26"/></clipPath></defs>
+<g transform="rotate(-7 300 300)">
+<rect x="172" y="40" width="256" height="520" rx="40" fill="#0b0f16"/><rect x="172" y="40" width="256" height="520" rx="40" fill="none" stroke="#8fa3b8" stroke-width="4"/>
+<g clip-path="url(#c)"><rect x="186" y="54" width="228" height="492" fill="url(#e)"/>
+<path d="M186 546V470c0-62 50-92 114-92s114 30 114 92v76z" fill="#eb2f33"/><path d="M270 340h60v52c0 18-60 18-60 0z" fill="#8a5637"/><ellipse cx="300" cy="282" rx="58" ry="72" fill="#a56a45"/><path d="M238 276c-8-58 24-88 62-88s70 30 62 88c-10-26-28-38-62-38s-52 12-62 38z" fill="#1c1310"/><path d="M276 312q24 20 48 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="279" cy="278" r="6" fill="#1c1310"/><circle cx="321" cy="278" r="6" fill="#1c1310"/>
+<rect x="186" y="440" width="228" height="106" fill="#03203d" opacity=".55"/><rect x="206" y="466" width="120" height="12" rx="6" fill="#fff"/><rect x="206" y="488" width="84" height="10" rx="5" fill="#fff" opacity=".7"/><rect x="206" y="518" width="188" height="6" rx="3" fill="#fff" opacity=".4"/><rect x="206" y="518" width="104" height="6" rx="3" fill="#fff"/></g>
+<rect x="262" y="66" width="76" height="20" rx="10" fill="#0b0f16"/>
+<circle cx="300" cy="404" r="34" fill="#fff"/><path d="M290 387l27 17-27 17z" fill="#03203d"/></g>
+<g transform="rotate(8 480 150)"><rect x="412" y="96" width="140" height="92" rx="24" fill="#eb2f33"/><path d="M440 184l-8 34 40-32z" fill="#eb2f33"/><path d="M482 168c-34-22-36-50-16-50 9 0 14 6 16 12 2-6 7-12 16-12 20 0 18 28-16 50z" fill="#fff"/></g>
+<g transform="rotate(-9 110 230)"><rect x="40" y="186" width="136" height="84" rx="22" fill="#fff"/><path d="M146 266l12 34-42-32z" fill="#fff"/><rect x="62" y="210" width="92" height="11" rx="5" fill="#03203d"/><rect x="62" y="234" width="60" height="11" rx="5" fill="#639cc5"/></g>
+<g transform="translate(414 360) rotate(-14)"><path d="M0 40h34l84-44v138l-84-44H0z" fill="#fff"/><path d="M34 40l84-44v138l-84-44z" fill="#a9d0ec"/><path d="M8 90h28l10 50H22z" fill="#eb2f33"/><path d="M134 32l26-16M138 64h30M134 96l26 16" stroke="#eb2f33" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

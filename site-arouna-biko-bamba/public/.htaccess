@@ -1,0 +1,10 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+<FilesMatch "^contact-(config|envoi)\.php$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^messages-recus(/|$) - [F,L]
+</IfModule>
+RedirectMatch 404 ^/phpmailer(/|$)

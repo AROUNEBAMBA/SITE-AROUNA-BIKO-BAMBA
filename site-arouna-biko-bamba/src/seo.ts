@@ -1,0 +1,4 @@
+export const NOM = 'Arouna Biko Bamba';
+export const TITRE = 'Création de sites web à Abidjan, en France et à l’international | Arouna Biko Bamba';
+export const DESCRIPTION = 'Création de sites web à Abidjan, en France et à l’international par Arouna Biko Bamba, Taureau Communication : boutiques en ligne, marketing digital, UGC, publicité.';
+export const MOTS_CLES = ['création de site web Abidjan', 'création de site internet Côte d’Ivoire', 'création de site web France', 'boutique en ligne', 'communication UGC', 'contenu UGC', 'créateur UGC Abidjan', 'publicité d’entreprise', 'création de site web', 'créer son site web', 'créer un site internet', 'création de site internet', 'site vitrine', 'site professionnel', 'communication', 'communication numérique', 'communication digitale', 'marketing digital', 'communication marketing', 'stratégie marketing', 'réseaux sociaux', 'création de contenus', 'Taureau Communication', 'Arouna Biko Bamba', 'Arouna Bamba'];

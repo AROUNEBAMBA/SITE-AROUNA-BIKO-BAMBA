@@ -1,0 +1,27 @@
+// Doublure de la base, réservée aux tests automatiques. Le site livré ne l'utilise jamais.
+import type { Contenu, Fichier, Langue, Message, Projet } from '../src/types';
+type Base = { contenu: Partial<Contenu> | null; projets: Projet[]; medias: Record<string, string>; fichiers: Record<string, string>; messages: Message[]; session: string };
+const lire = (): Base => JSON.parse(localStorage.getItem('base-test') ?? 'null') ?? { contenu: null, projets: [], medias: {}, fichiers: {}, messages: [], session: '' };
+const ecrire = (f: (b: Base) => void) => { const b = lire(); f(b); localStorage.setItem('base-test', JSON.stringify(b)); suiveurs.forEach((s) => s()); };
+const suiveurs = new Set<() => void>();
+const id = () => crypto.randomUUID();
+export const lireContenu = async (_: Langue) => lire().contenu;
+export const lireProjets = async () => lire().projets;
+export const lireMedia = async (i: string) => lire().medias[i];
+export const lireFichier = async (f: Fichier) => (await fetch(lire().fichiers[f.id])).blob();
+export type Session = { etat: 'deconnecte' } | { etat: 'refuse' | 'admin'; email: string; uid: string };
+const abonner = (f: () => void) => { suiveurs.add(f); f(); return () => { suiveurs.delete(f); }; };
+export const suivreSession = (cb: (s: Session) => void) => abonner(() => { const e = lire().session; cb(e ? { etat: 'admin', email: e, uid: 'test' } : { etat: 'deconnecte' }); });
+export const connexion = async (e: string, m: string) => { if (m !== 'test-local') throw { code: 'auth/invalid-credential' }; ecrire((b) => { b.session = e; }); };
+export const deconnexion = async () => ecrire((b) => { b.session = ''; });
+export const motDePasseOublie = async (_: string) => {};
+export const enregistrerContenu = async (_: Langue, c: Contenu) => ecrire((b) => { b.contenu = c; });
+export const enregistrerProjet = async (p: Projet) => { const i = p.id || id(); ecrire((b) => { b.projets = [{ ...p, id: i }, ...b.projets.filter((x) => x.id !== i)]; }); return i; };
+export const supprimerProjet = async (i: string) => ecrire((b) => { b.projets = b.projets.filter((x) => x.id !== i); });
+export const ajouterMedia = async (d: string) => { const i = id(); ecrire((b) => { b.medias[i] = d; }); return i; };
+export const supprimerMedia = async (i: string) => ecrire((b) => { delete b.medias[i]; });
+export const ajouterFichier = async (f: File): Promise<Fichier> => { const i = id(); const u = await new Promise<string>((ok) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.readAsDataURL(f); }); ecrire((b) => { b.fichiers[i] = u; }); return { id: i, nom: f.name, type: f.type, parts: 1 }; };
+export const supprimerFichier = async (f: Fichier) => ecrire((b) => { delete b.fichiers[f.id]; });
+export const suivreMessages = (cb: (m: Message[]) => void, _: (e: Error) => void) => abonner(() => cb(lire().messages.map((m) => ({ ...m, recuLe: m.recuLe && new Date(m.recuLe) }))));
+export const marquerLu = async (i: string, lu: boolean) => ecrire((b) => { b.messages.find((m) => m.id === i)!.lu = lu; });
+export const supprimerMessage = async (i: string) => ecrire((b) => { b.messages = b.messages.filter((m) => m.id !== i); });
